@@ -1,0 +1,129 @@
+/* ===============================
+   CINEMATIC SIDEBAR NAVIGATION
+================================ */
+
+/* NAV SIDEBAR */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 90px;
+    height: 100vh;
+    padding: 35px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    background: rgba(5, 5, 5, 0.95);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+/* LOGO VERTICAL */
+.logo {
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-transform: uppercase;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+/* LINK STYLE */
+.nav-links a {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    position: relative;
+    transition: 0.3s;
+}
+
+/* ACTIVE & HOVER */
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+/* INDICATOR GLOW */
+.nav-links a::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 0;
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+    transition: 0.3s;
+}
+
+.nav-links a:hover::before,
+.nav-links a.active::before {
+    height: 70%;
+}
+
+/* CONTENT SHIFT (WAJIB) */
+section {
+    padding-left: 140px;
+}
+
+/* FOOTER SHIFT */
+footer {
+    padding-left: 140px;
+}
+
+/* RESPONSIVE (MOBILE) */
+@media (max-width: 900px) {
+    nav {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        padding: 15px 25px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        gap: 25px;
+    }
+
+    .nav-links a {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 0.7rem;
+    }
+
+    .nav-links a::before {
+        display: none;
+    }
+
+    section,
+    footer {
+        padding-left: 50px;
+    }
+}
